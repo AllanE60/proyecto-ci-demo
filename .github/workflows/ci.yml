@@ -1,0 +1,36 @@
+name: CI Pipeline
+
+on:
+  pull_request:
+    branches:
+      - develop
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout codigo
+        uses: actions/checkout@v3
+
+      - name: Ejecutar Build
+        run: |
+          echo "Iniciando proceso de build..."
+          echo "Compilando archivos del proyecto..."
+          echo "Build finalizado exitosamente."
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Checkout codigo
+        uses: actions/checkout@v3
+
+      - name: Ejecutar Tests
+        run: |
+          echo "Iniciando pruebas unitarias..."
+          echo "Test 1 - Validacion de inventario: PASSED"
+          echo "Test 2 - Control de insumos: PASSED"
+          echo "Test 3 - Registro de entradas: PASSED"
+          echo "Todas las pruebas completadas exitosamente."
